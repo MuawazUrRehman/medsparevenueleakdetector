@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowLeft, Check, Sparkles, ShieldCheck, TrendingDown, Clock, PhoneMissed } from "lucide-react";
+import { ArrowLeft, Check, ShieldCheck, TrendingDown, Clock, PhoneMissed } from "lucide-react";
+import logo from "@/assets/evovisions-logo.jpeg.asset.json";
 
 type Answer = { label: string; score: number };
 type Question = {
@@ -225,9 +226,7 @@ function Header() {
   return (
     <div className="flex items-center justify-between">
       <div className="flex items-center gap-2">
-        <div className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[var(--navy)] text-primary-foreground">
-          <Sparkles className="h-4 w-4" />
-        </div>
+        <img src={logo.url} alt="Evovisions logo" className="h-9 w-9 shrink-0 rounded-full object-cover" />
         <span className="text-sm font-semibold tracking-wide text-[var(--navy)]">EVOVISIONS</span>
       </div>
       <span className="hidden text-xs text-muted-foreground sm:block">
