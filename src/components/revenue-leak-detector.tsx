@@ -248,10 +248,7 @@ export function RevenueLeakDetector() {
         </main>
 
         <footer className="mt-10 pt-6 text-center text-xs text-muted-foreground">
-          <div className="text-sm font-semibold text-[var(--navy)]">
-            Medspa Revenue Leak Detector
-          </div>
-          <div className="mt-1">© {new Date().getFullYear()} Evovisions · Built for premium med spas</div>
+          © {new Date().getFullYear()} Evovisions · Built for premium med spas
         </footer>
       </div>
     </div>
@@ -260,11 +257,14 @@ export function RevenueLeakDetector() {
 
 function Header() {
   return (
-    <div className="flex items-center justify-start">
+    <div className="relative flex items-center">
       <div className="flex items-center gap-2">
         <img src={logo.url} alt="Evovisions logo" className="h-9 w-9 shrink-0 rounded-full object-cover" />
         <span className="text-sm font-semibold tracking-wide text-[var(--navy)]">EVOVISIONS</span>
       </div>
+      <span className="pointer-events-none absolute left-1/2 -translate-x-1/2 text-xs font-semibold tracking-wide text-[var(--navy)] sm:text-sm">
+        Medspa Revenue Leak Detector
+      </span>
     </div>
   );
 }
