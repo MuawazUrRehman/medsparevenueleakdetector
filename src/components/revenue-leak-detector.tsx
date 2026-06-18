@@ -257,14 +257,11 @@ export function RevenueLeakDetector() {
 
 function Header() {
   return (
-    <div className="relative flex items-center">
+    <div className="flex items-center justify-start">
       <div className="flex items-center gap-2">
         <img src={logo.url} alt="Evovisions logo" className="h-9 w-9 shrink-0 rounded-full object-cover" />
         <span className="text-sm font-semibold tracking-wide text-[var(--navy)]">EVOVISIONS</span>
       </div>
-      <span className="pointer-events-none absolute left-1/2 -translate-x-1/2 text-xs font-semibold tracking-wide text-[var(--navy)] sm:text-sm">
-        Medspa Revenue Leak Detector
-      </span>
     </div>
   );
 }
@@ -301,6 +298,9 @@ const fade = {
 function Start({ onStart }: { onStart: () => void }) {
   return (
     <motion.section {...fade} className="flex flex-col items-center text-center">
+      <p className="mb-4 font-display text-2xl font-bold uppercase tracking-[0.18em] text-[var(--rose)] sm:text-3xl">
+        Medspa Revenue Leak Detector
+      </p>
       <h1 className="font-display text-4xl font-semibold leading-[1.05] tracking-tight text-[var(--navy)] sm:text-5xl">
         Find the revenue your med&nbsp;spa is quietly leaking.
       </h1>
