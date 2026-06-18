@@ -2,6 +2,7 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowLeft, Check, ShieldCheck, TrendingDown, Clock, PhoneMissed } from "lucide-react";
 import logo from "@/assets/evovisions-logo.jpeg.asset.json";
+import { saveLead } from "@/lib/leads.functions";
 
 type Answer = { label: string; score: number };
 type Question = {
@@ -175,6 +176,38 @@ export function RevenueLeakDetector() {
   const leak = Math.round(monthlyInquiries * tier.pct * apptValue);
   const leakFmt = leak.toLocaleString("en-US");
 
+  const labelFor = (qi: number) => {
+    const a = answers[qi];
+    if (a == null) return "";
+    return QUESTIONS[qi].answers.find((x) => x.score === a)?.label ?? "";
+  };
+
+  const handleFormSubmit = async () => {
+    setStep("result");
+    try {
+      await saveLead({
+        data: {
+          name: lead.name,
+          email: lead.email,
+          phone: lead.phone,
+          spa: lead.spa,
+          score,
+          tier: tier.label,
+          estimatedLeak: leak,
+          replyTime: labelFor(0),
+          afterHours: labelFor(1),
+          missedCalls: labelFor(2),
+          followUp: labelFor(3),
+          noShow: labelFor(4),
+          monthlyInquiries: labelFor(5),
+          apptValue: labelFor(6),
+        },
+      });
+    } catch (err) {
+      console.error("Failed to save lead", err);
+    }
+  };
+
   return (
     <div className="min-h-screen bg-background font-sans text-foreground">
       <div className="mx-auto flex min-h-screen max-w-2xl flex-col px-5 py-6 sm:px-8 sm:py-10">
@@ -199,7 +232,7 @@ export function RevenueLeakDetector() {
                 key="form"
                 lead={lead}
                 setLead={setLead}
-                onSubmit={() => setStep("result")}
+                onSubmit={handleFormSubmit}
               />
             )}
             {step === "result" && (
