@@ -501,7 +501,9 @@ function Result({
           more front desk work.
         </p>
         <a
-          href="#booking-link"
+          href="https://calendly.com/evovisions-sync-call/"
+          target="_blank"
+          rel="noopener noreferrer"
           className="mt-6 inline-flex w-full items-center justify-center rounded-full bg-primary px-8 py-4 text-base font-semibold text-primary-foreground shadow-lg transition hover:opacity-95 active:scale-[0.98] sm:w-auto"
         >
           Book My Free Review
