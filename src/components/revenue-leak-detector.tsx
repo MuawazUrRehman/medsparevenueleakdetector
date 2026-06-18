@@ -248,7 +248,10 @@ export function RevenueLeakDetector() {
         </main>
 
         <footer className="mt-10 pt-6 text-center text-xs text-muted-foreground">
-          © {new Date().getFullYear()} Evovisions · Built for premium med spas
+          <div className="text-sm font-semibold text-[var(--navy)]">
+            Medspa Revenue Leak Detector
+          </div>
+          <div className="mt-1">© {new Date().getFullYear()} Evovisions · Built for premium med spas</div>
         </footer>
       </div>
     </div>
