@@ -248,7 +248,10 @@ export function RevenueLeakDetector() {
         </main>
 
         <footer className="mt-10 pt-6 text-center text-xs text-muted-foreground">
-          © {new Date().getFullYear()} Evovisions · Built for premium med spas
+          <div className="text-sm font-semibold text-[var(--navy)]">
+            Medspa Revenue Leak Detector
+          </div>
+          <div className="mt-1">© {new Date().getFullYear()} Evovisions · Built for premium med spas</div>
         </footer>
       </div>
     </div>
@@ -257,14 +260,11 @@ export function RevenueLeakDetector() {
 
 function Header() {
   return (
-    <div className="flex items-center justify-between">
+    <div className="flex items-center justify-start">
       <div className="flex items-center gap-2">
         <img src={logo.url} alt="Evovisions logo" className="h-9 w-9 shrink-0 rounded-full object-cover" />
         <span className="text-sm font-semibold tracking-wide text-[var(--navy)]">EVOVISIONS</span>
       </div>
-      <span className="hidden text-xs text-muted-foreground sm:block">
-        Revenue Leak Detector
-      </span>
     </div>
   );
 }
@@ -301,10 +301,7 @@ const fade = {
 function Start({ onStart }: { onStart: () => void }) {
   return (
     <motion.section {...fade} className="flex flex-col items-center text-center">
-      <span className="rounded-full border border-border bg-secondary px-3 py-1 text-xs font-medium text-[var(--navy-soft)]">
-        For med spa owners · 90 seconds
-      </span>
-      <h1 className="mt-6 font-display text-4xl font-semibold leading-[1.05] tracking-tight text-[var(--navy)] sm:text-5xl">
+      <h1 className="font-display text-4xl font-semibold leading-[1.05] tracking-tight text-[var(--navy)] sm:text-5xl">
         Find the revenue your med&nbsp;spa is quietly leaking.
       </h1>
       <p className="mt-5 max-w-md text-base text-muted-foreground sm:text-lg">
