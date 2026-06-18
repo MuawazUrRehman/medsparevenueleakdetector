@@ -298,10 +298,7 @@ const fade = {
 function Start({ onStart }: { onStart: () => void }) {
   return (
     <motion.section {...fade} className="flex flex-col items-center text-center">
-      <span className="rounded-full border border-border bg-secondary px-3 py-1 text-xs font-medium text-[var(--navy-soft)]">
-        For med spa owners · 90 seconds
-      </span>
-      <h1 className="mt-6 font-display text-4xl font-semibold leading-[1.05] tracking-tight text-[var(--navy)] sm:text-5xl">
+      <h1 className="font-display text-4xl font-semibold leading-[1.05] tracking-tight text-[var(--navy)] sm:text-5xl">
         Find the revenue your med&nbsp;spa is quietly leaking.
       </h1>
       <p className="mt-5 max-w-md text-base text-muted-foreground sm:text-lg">
