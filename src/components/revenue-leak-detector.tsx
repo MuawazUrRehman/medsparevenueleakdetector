@@ -402,7 +402,7 @@ function LeadForm({
   setLead: (l: Lead) => void;
   onSubmit: () => void;
 }) {
-  const valid = lead.name && lead.email && lead.spa;
+  const valid = lead.name && lead.email;
   return (
     <motion.section {...fade}>
       <h2 className="font-display text-2xl font-semibold leading-tight tracking-tight text-[var(--navy)] sm:text-3xl">
@@ -421,7 +421,7 @@ function LeadForm({
         <Field label="Your name" value={lead.name} onChange={(v) => setLead({ ...lead, name: v })} placeholder="Jane Doe" />
         <Field label="Email" type="email" value={lead.email} onChange={(v) => setLead({ ...lead, email: v })} placeholder="jane@medspa.com" />
         <Field label="Phone (optional)" type="tel" required={false} value={lead.phone} onChange={(v) => setLead({ ...lead, phone: v })} placeholder="(555) 123-4567" />
-        <Field label="Med spa name" value={lead.spa} onChange={(v) => setLead({ ...lead, spa: v })} placeholder="Glow Aesthetic Spa" />
+        <Field label="Med spa name (optional)" required={false} value={lead.spa} onChange={(v) => setLead({ ...lead, spa: v })} placeholder="Glow Aesthetic Spa" />
 
         <button
           type="submit"
