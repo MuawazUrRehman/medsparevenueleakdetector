@@ -212,6 +212,7 @@ export function RevenueLeakDetector() {
     <div className="min-h-screen bg-background font-sans text-foreground">
       <div className="mx-auto flex min-h-screen max-w-2xl flex-col px-5 py-6 sm:px-8 sm:py-10">
         <Header />
+        <h1 className="sr-only">Medspa Revenue Leak Detector by Evovisions</h1>
         {step !== "start" && step !== "result" && (
           <ProgressBar progress={progress} onBack={handleBack} />
         )}
@@ -259,7 +260,7 @@ function Header() {
   return (
     <div className="flex items-center justify-start">
       <div className="flex items-center gap-2">
-        <img src={logo.url} alt="Evovisions logo" className="h-9 w-9 shrink-0 rounded-full object-cover" />
+        <img src={logo.url} alt="Evovisions" className="h-9 w-9 shrink-0 rounded-full object-cover" />
         <span className="text-sm font-semibold tracking-wide text-[var(--navy)]">EVOVISIONS</span>
       </div>
     </div>
@@ -301,9 +302,9 @@ function Start({ onStart }: { onStart: () => void }) {
       <p className="mb-4 font-display text-2xl font-bold uppercase tracking-[0.18em] text-[var(--rose)] sm:text-3xl">
         Medspa Revenue Leak Detector
       </p>
-      <h1 className="font-display text-4xl font-semibold leading-[1.05] tracking-tight text-[var(--navy)] sm:text-5xl">
+      <h2 className="font-display text-4xl font-semibold leading-[1.05] tracking-tight text-[var(--navy)] sm:text-5xl">
         Find the revenue your med&nbsp;spa is quietly leaking.
-      </h1>
+      </h2>
       <p className="mt-5 max-w-md text-base text-muted-foreground sm:text-lg">
         A 7-question scorecard that pinpoints where bookings slip away — missed
         calls, slow replies, cold leads — and what to fix first.

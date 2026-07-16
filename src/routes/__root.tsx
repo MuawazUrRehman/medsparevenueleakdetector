@@ -77,18 +77,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Evovisions — Revenue Leak Detector for Med Spas" },
-      { name: "description", content: "A 90-second scorecard that shows med spa owners where they're losing revenue — and the first leaks to fix." },
       { name: "author", content: "Evovisions" },
-      { property: "og:title", content: "Evovisions — Revenue Leak Detector for Med Spas" },
-      { property: "og:description", content: "A 90-second scorecard that shows med spa owners where they're losing revenue — and the first leaks to fix." },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-      { name: "twitter:site", content: "@Lovable" },
-      { name: "twitter:title", content: "Evovisions — Revenue Leak Detector for Med Spas" },
-      { name: "twitter:description", content: "A 90-second scorecard that shows med spa owners where they're losing revenue — and the first leaks to fix." },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/ee5528b6-fac0-4018-8c85-c84d81658c15/id-preview-74664995--992847e1-f05c-47eb-85f3-c2033d9e2a91.lovable.app-1781664618960.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/ee5528b6-fac0-4018-8c85-c84d81658c15/id-preview-74664995--992847e1-f05c-47eb-85f3-c2033d9e2a91.lovable.app-1781664618960.png" },
+      { property: "og:site_name", content: "Evovisions" },
     ],
     links: [
       {

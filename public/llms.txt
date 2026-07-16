@@ -1,0 +1,7 @@
+# Evovisions — Medspa Revenue Leak Detector
+
+> A 90-second scorecard that helps med spa owners find where they're losing revenue from missed calls, slow replies, and cold leads — and what to fix first.
+
+## Pages
+
+- [Revenue Leak Detector](/): Take the 7-question scorecard and get an estimated monthly revenue leak with the first leaks to fix.
