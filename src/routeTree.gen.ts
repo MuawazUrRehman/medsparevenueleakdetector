@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as BlogMedSpaFacebookAdsConversionRouteImport } from './routes/blog.med-spa-facebook-ads-conversion'
 
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
@@ -22,31 +23,45 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BlogMedSpaFacebookAdsConversionRoute =
+  BlogMedSpaFacebookAdsConversionRouteImport.update({
+    id: '/blog/med-spa-facebook-ads-conversion',
+    path: '/blog/med-spa-facebook-ads-conversion',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/blog/med-spa-facebook-ads-conversion': typeof BlogMedSpaFacebookAdsConversionRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/blog/med-spa-facebook-ads-conversion': typeof BlogMedSpaFacebookAdsConversionRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/blog/med-spa-facebook-ads-conversion': typeof BlogMedSpaFacebookAdsConversionRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/sitemap.xml'
+  fullPaths: '/' | '/sitemap.xml' | '/blog/med-spa-facebook-ads-conversion'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/sitemap.xml'
-  id: '__root__' | '/' | '/sitemap.xml'
+  to: '/' | '/sitemap.xml' | '/blog/med-spa-facebook-ads-conversion'
+  id:
+    | '__root__'
+    | '/'
+    | '/sitemap.xml'
+    | '/blog/med-spa-facebook-ads-conversion'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  BlogMedSpaFacebookAdsConversionRoute: typeof BlogMedSpaFacebookAdsConversionRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -65,13 +80,31 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blog/med-spa-facebook-ads-conversion': {
+      id: '/blog/med-spa-facebook-ads-conversion'
+      path: '/blog/med-spa-facebook-ads-conversion'
+      fullPath: '/blog/med-spa-facebook-ads-conversion'
+      preLoaderRoute: typeof BlogMedSpaFacebookAdsConversionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  BlogMedSpaFacebookAdsConversionRoute: BlogMedSpaFacebookAdsConversionRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}

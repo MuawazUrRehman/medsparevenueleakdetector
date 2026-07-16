@@ -5,3 +5,7 @@
 ## Pages
 
 - [Revenue Leak Detector](/): Take the 7-question scorecard and get an estimated monthly revenue leak with the first leaks to fix.
+
+## Guides
+
+- [Converting Med Spa Facebook Ad Leads](/blog/med-spa-facebook-ads-conversion): Speed-to-lead and automated follow-up tactics to turn cold Meta lead-form fills into booked appointments.
